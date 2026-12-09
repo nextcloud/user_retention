@@ -1,12 +1,30 @@
 OC.L10N.register(
     "user_retention",
     {
+    "Important information regarding your account" : "Belangrijke informatie over je account",
     "Account deletion" : "Accountverwijdering",
+    "You have not used your account since {date}." : "Je hebt je account sinds {date} niet gebruikt.",
+    "_Due to the configured policy for accounts, inactive accounts will be disabled after %n day._::_Due to the configured policy for accounts, inactive accounts will be disabled after %n days._" : ["Door het ingestelde beleid voor accounts worden inactieve accounts na %n dag uitgeschakeld.","Door het ingestelde beleid voor accounts worden inactieve accounts na %n dagen uitgeschakeld."],
+    "_Due to the configured policy for accounts, inactive accounts will be deleted after %n day._::_Due to the configured policy for accounts, inactive accounts will be deleted after %n days._" : ["Door het ingestelde beleid voor accounts worden inactieve accounts na %n dag verwijderd.","Door het ingestelde beleid voor accounts worden inactieve accounts na %n dagen verwijderd."],
+    "To keep your account you only need to login with your browser or connect with a desktop or mobile app. Otherwise your account and all the connected data will be permanently deleted." : "Om je account te behouden, hoef je alleen in te loggen in je browser of verbinding te maken met een desktop- of mobiele app. Anders worden je account en alle bijbehorende gegevens definitief verwijderd.",
+    "If you have any questions, please contact your administration." : "Neem bij vragen contact op met je beheerder.",
+    "Account retention (formerly User retention)" : "Accountbewaring (voorheen Gebruikersbewaring)",
+    "Deletes accounts that did not login in the last days." : "Verwijdert accounts die de laatste dagen niet hebben ingelogd.",
+    "Accounts are deleted when they did not log in within the given number of days. This will also delete all files and other data associated with the account.\n\n* 🛂 Different retention possible for normal accounts and accounts of the [guests app](https://apps.nextcloud.com/apps/guests)\n* ⛔ Exclude accounts based on group memberships (default: admin group)\n* 🔑 Exclude accounts that never logged in (default: enabled)" : "Accounts worden verwijderd als er binnen het opgegeven aantal dagen niet is ingelogd. Daarbij worden ook alle bestanden en andere gegevens van het account verwijderd.\n\n* 🛂 Verschillende bewaartermijnen mogelijk voor gewone accounts en accounts van de [app Gasten](https://apps.nextcloud.com/apps/guests)\n* ⛔ Accounts uitsluiten op basis van groepslidmaatschap (standaard: groep admin)\n* 🔑 Accounts uitsluiten die nooit hebben ingelogd (standaard: ingeschakeld)",
     "Could not fetch groups" : "Kon groepen niet ophalen",
-    "Setting saved" : "Instellingen opgeslagen",
-    "Could not save the setting" : "Kan instellingen niet opslaan",
+    "Setting saved" : "Instelling opgeslagen",
+    "Could not save the setting" : "Kan instelling niet opslaan",
+    "Account retention" : "Accountbewaring",
+    "Accounts are deleted when they did not log in within the given number of days. This will also delete all files and other data associated with the account." : "Accounts worden verwijderd als er binnen het opgegeven aantal dagen niet is ingelogd. Daarbij worden ook alle bestanden en andere gegevens van het account verwijderd.",
+    "Accounts from LDAP are deleted locally only, unless the LDAP write support app is enabled. When still available on LDAP, accounts will reappear." : "Accounts uit LDAP worden alleen lokaal verwijderd, tenzij de app LDAP Write Support is ingeschakeld. Als ze nog in LDAP bestaan, verschijnen de accounts weer.",
+    "Keep accounts that never logged in" : "Accounts behouden die nooit hebben ingelogd",
+    "Account disabling:" : "Account uitschakelen:",
     "days" : "dagen",
     "(0 to disable)" : "(0 om uit te schakelen)",
-    "Exclude groups:" : "Uitgezonderde groepen:"
+    "Account deletion:" : "Account verwijderen:",
+    "Guest account disabling:" : "Gastaccount uitschakelen:",
+    "Guest account deletion:" : "Gastaccount verwijderen:",
+    "Exclude groups:" : "Uitgezonderde groepen:",
+    "Ignore members of these groups from retention" : "Leden van deze groepen uitsluiten"
 },
 "nplurals=2; plural=(n != 1);");
