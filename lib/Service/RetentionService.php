@@ -11,9 +11,11 @@ namespace OCA\UserRetention\Service;
 use OC\Authentication\Token\Manager;
 use OC\Authentication\Token\PublicKeyToken;
 use OCA\Guests\UserBackend as GuestUserBackend;
+use OCA\UserRetention\AuditLog\Operation;
 use OCA\UserRetention\SkipUserException;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IUser;
@@ -49,6 +51,7 @@ class RetentionService {
 		protected IMailer $mailer,
 		protected IFactory $l10nFactory,
 		protected LoggerInterface $logger,
+		protected IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -143,11 +146,12 @@ class RetentionService {
 		// Check if we disable the user
 		if ($skipDisableIfNewerThan !== 0) {
 			try {
-				$this->shouldPerformActionOnUser($user, $skipDisableIfNewerThan);
+				$lastActivity = $this->shouldPerformActionOnUser($user, $skipDisableIfNewerThan);
 
 				if ($user->isEnabled()) {
 					$user->setEnabled(false);
 					$this->logger->info('Account disabled: ' . $user->getUID());
+					$this->logAccountExpired($user, 'disabled', $lastActivity, $policyDaysDisable);
 					return true;
 				}
 				$this->logger->debug('Account already disabled, continuing with potential deletion: ' . $user->getUID());
@@ -162,7 +166,7 @@ class RetentionService {
 		// Check if we delete the user
 		if ($skipIfNewerThan !== 0) {
 			try {
-				$this->shouldPerformActionOnUser($user, $skipIfNewerThan);
+				$lastActivity = $this->shouldPerformActionOnUser($user, $skipIfNewerThan);
 
 				$this->logger->debug('Attempting to delete account: {user}', [
 					'user' => $user->getUID(),
@@ -174,6 +178,7 @@ class RetentionService {
 
 				if ($user->delete()) {
 					$this->logger->info('Account deleted: ' . $user->getUID());
+					$this->logAccountExpired($user, 'deleted', $lastActivity, $policyDays);
 				} else {
 					$this->logger->warning('Expired account ' . $user->getUID() . ' was not deleted');
 				}
@@ -206,6 +211,20 @@ class RetentionService {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Logs that the retention policy disabled or deleted the account.
+	 *
+	 * @param 'disabled'|'deleted' $action
+	 */
+	protected function logAccountExpired(IUser $user, string $action, int $lastActivity, int $policyDays): void {
+		$this->eventDispatcher->dispatchTyped(Operation::AccountExpired->event('Account %s was %s by the retention policy, last activity %s, policy %d days', [
+			'userId' => $user->getUID(),
+			'action' => $action,
+			'lastActivity' => date('c', $lastActivity),
+			'policyDays' => $policyDays,
+		]));
 	}
 
 	/**
