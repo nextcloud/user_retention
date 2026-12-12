@@ -72,3 +72,11 @@ occ config:app:set user_retention reminder_days --value='14,21,28'
 ```
 
 *Note:* There is no validation of the reminder days against the retention days.
+
+## Audit log
+
+With the `admin_audit` app enabled, the following actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `user_retention.account.expired` | The retention policy disabled or deleted an account. The account, the action, the last activity and the policy in days are logged. |
