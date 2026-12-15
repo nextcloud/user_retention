@@ -10,15 +10,18 @@ namespace OCA\UserRetention\Tests;
 
 use OC\Authentication\Token\Manager;
 use OC\Authentication\Token\PublicKeyToken;
+use OCA\UserRetention\AuditLog\Operation;
 use OCA\UserRetention\Service\RetentionService;
 use OCA\UserRetention\SkipUserException;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IUser;
 use OCP\IUserManager;
 use OCP\L10N\IFactory;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use OCP\Mail\IMailer;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Container\ContainerInterface;
@@ -35,6 +38,7 @@ class RetentionServiceTest extends TestCase {
 	protected IMailer&MockObject $mailer;
 	protected IFactory&MockObject $l10nFactory;
 	protected LoggerInterface&MockObject $logger;
+	protected IEventDispatcher&MockObject $eventDispatcher;
 
 	protected function setUp(): void {
 		parent::setUp();
@@ -48,6 +52,7 @@ class RetentionServiceTest extends TestCase {
 		$this->mailer = $this->createMock(IMailer::class);
 		$this->l10nFactory = $this->createMock(IFactory::class);
 		$this->logger = $this->createMock(LoggerInterface::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
 	}
 
 	/**
@@ -65,7 +70,8 @@ class RetentionServiceTest extends TestCase {
 				$this->container,
 				$this->mailer,
 				$this->l10nFactory,
-				$this->logger
+				$this->logger,
+				$this->eventDispatcher,
 			);
 		}
 
@@ -80,6 +86,7 @@ class RetentionServiceTest extends TestCase {
 			$this->mailer,
 			$this->l10nFactory,
 			$this->logger,
+			$this->eventDispatcher,
 		]);
 		$mock->onlyMethods($methods);
 		return $mock->getMock();
@@ -272,5 +279,57 @@ class RetentionServiceTest extends TestCase {
 
 		$actual = self::invokePrivate($service, 'getAuthTokensLastActivity', [$user]);
 		$this->assertSame($expected, $actual);
+	}
+
+	public static function dataExecuteRetentionPolicyLogsAuditEvent(): array {
+		return [
+			'disabled' => ['userDisableMaxLastLogin', 'userDaysDisable', true, 'disabled'],
+			'deleted' => ['userMaxLastLogin', 'userDays', false, 'deleted'],
+		];
+	}
+
+	/**
+	 * @dataProvider dataExecuteRetentionPolicyLogsAuditEvent
+	 */
+	public function testExecuteRetentionPolicyLogsAuditEvent(string $maxLastLoginProperty, string $daysProperty, bool $enabled, string $action): void {
+		$service = $this->createService(['shouldPerformActionOnUser', 'skipUserBasedOnProtectedGroupMembership']);
+		self::invokePrivate($service, $maxLastLoginProperty, [1000]);
+		self::invokePrivate($service, $daysProperty, [30]);
+		$service->method('shouldPerformActionOnUser')->willReturn(0);
+
+		$user = $this->createMock(IUser::class);
+		$user->method('getUID')->willReturn('alice');
+		$user->method('isEnabled')->willReturn($enabled);
+		$user->method('delete')->willReturn(true);
+
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (CriticalActionPerformedEvent $event) use ($action): void {
+				$this->assertSame('Account %s was %s by the retention policy, last activity %s, policy %d days', $event->getLogMessage());
+				$this->assertSame([
+					'userId' => 'alice',
+					'action' => $action,
+					'lastActivity' => date('c', 0),
+					'policyDays' => 30,
+				], $event->getParameters());
+				if (method_exists($event, 'getOperation')) {
+					$this->assertSame(Operation::AccountExpired->value, $event->getOperation());
+				}
+			});
+
+		$this->assertTrue($service->executeRetentionPolicy($user));
+	}
+
+	public function testExecuteRetentionPolicyFailedDeletionLogsNothing(): void {
+		$service = $this->createService(['shouldPerformActionOnUser', 'skipUserBasedOnProtectedGroupMembership']);
+		self::invokePrivate($service, 'userMaxLastLogin', [1000]);
+		$service->method('shouldPerformActionOnUser')->willReturn(0);
+
+		$user = $this->createMock(IUser::class);
+		$user->method('delete')->willReturn(false);
+
+		$this->eventDispatcher->expects($this->never())->method('dispatchTyped');
+
+		$service->executeRetentionPolicy($user);
 	}
 }
