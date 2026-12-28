@@ -1,7 +1,30 @@
 OC.L10N.register(
     "user_retention",
     {
+    "Important information regarding your account" : "ข้อมูลสำคัญเกี่ยวกับบัญชีของคุณ",
     "Account deletion" : "การลบบัญชี",
-    "days" : "วัน"
+    "You have not used your account since {date}." : "คุณไม่ได้ใช้บัญชีของคุณตั้งแต่ {date}",
+    "_Due to the configured policy for accounts, inactive accounts will be disabled after %n day._::_Due to the configured policy for accounts, inactive accounts will be disabled after %n days._" : ["ตามนโยบายบัญชีที่กำหนดค่าไว้ บัญชีที่ไม่มีการใช้งานจะถูกปิดใช้หลังจาก %n วัน"],
+    "_Due to the configured policy for accounts, inactive accounts will be deleted after %n day._::_Due to the configured policy for accounts, inactive accounts will be deleted after %n days._" : ["ตามนโยบายบัญชีที่กำหนดค่าไว้ บัญชีที่ไม่มีการใช้งานจะถูกลบหลังจาก %n วัน"],
+    "To keep your account you only need to login with your browser or connect with a desktop or mobile app. Otherwise your account and all the connected data will be permanently deleted." : "หากต้องการเก็บบัญชีไว้ คุณเพียงเข้าสู่ระบบด้วยเบราว์เซอร์ หรือเชื่อมต่อด้วยแอปเดสก์ท็อปหรือแอปมือถือ มิฉะนั้นบัญชีของคุณและข้อมูลทั้งหมดที่เกี่ยวข้องจะถูกลบอย่างถาวร",
+    "If you have any questions, please contact your administration." : "หากมีคำถาม โปรดติดต่อผู้ดูแลระบบของคุณ",
+    "Account retention (formerly User retention)" : "การเก็บรักษาบัญชี (เดิมคือการเก็บรักษาผู้ใช้)",
+    "Deletes accounts that did not login in the last days." : "ลบบัญชีที่ไม่ได้เข้าสู่ระบบในช่วงหลายวันล่าสุด",
+    "Accounts are deleted when they did not log in within the given number of days. This will also delete all files and other data associated with the account.\n\n* 🛂 Different retention possible for normal accounts and accounts of the [guests app](https://apps.nextcloud.com/apps/guests)\n* ⛔ Exclude accounts based on group memberships (default: admin group)\n* 🔑 Exclude accounts that never logged in (default: enabled)" : "บัญชีจะถูกลบเมื่อไม่ได้เข้าสู่ระบบภายในจำนวนวันที่กำหนด ซึ่งจะลบไฟล์ทั้งหมดและข้อมูลอื่นที่เชื่อมโยงกับบัญชีด้วย\n\n* 🛂 กำหนดระยะเก็บรักษาต่างกันได้สำหรับบัญชีปกติและบัญชีของ[แอปผู้เยี่ยมชม](https://apps.nextcloud.com/apps/guests)\n* ⛔ ยกเว้นบัญชีตามกลุ่มที่เป็นสมาชิก (ค่าเริ่มต้น: กลุ่มผู้ดูแลระบบ)\n* 🔑 ยกเว้นบัญชีที่ไม่เคยเข้าสู่ระบบ (ค่าเริ่มต้น: เปิดใช้)",
+    "Could not fetch groups" : "ไม่สามารถดึงข้อมูลกลุ่มได้",
+    "Setting saved" : "บันทึกการตั้งค่าแล้ว",
+    "Could not save the setting" : "ไม่สามารถบันทึกการตั้งค่าได้",
+    "Account retention" : "การเก็บรักษาบัญชี",
+    "Accounts are deleted when they did not log in within the given number of days. This will also delete all files and other data associated with the account." : "บัญชีจะถูกลบเมื่อไม่ได้เข้าสู่ระบบภายในจำนวนวันที่กำหนด ซึ่งจะลบไฟล์ทั้งหมดและข้อมูลอื่นที่เชื่อมโยงกับบัญชีด้วย",
+    "Accounts from LDAP are deleted locally only, unless the LDAP write support app is enabled. When still available on LDAP, accounts will reappear." : "บัญชีจาก LDAP จะถูกลบเฉพาะภายในระบบนี้ เว้นแต่จะเปิดใช้แอปรองรับการเขียนข้อมูล LDAP หากยังมีอยู่บน LDAP บัญชีจะปรากฏขึ้นอีกครั้ง",
+    "Keep accounts that never logged in" : "เก็บบัญชีที่ไม่เคยเข้าสู่ระบบไว้",
+    "Account disabling:" : "การปิดใช้บัญชี:",
+    "days" : "วัน",
+    "(0 to disable)" : "(0 เพื่อปิดใช้)",
+    "Account deletion:" : "การลบบัญชี:",
+    "Guest account disabling:" : "การปิดใช้บัญชีผู้เยี่ยมชม:",
+    "Guest account deletion:" : "การลบบัญชีผู้เยี่ยมชม:",
+    "Exclude groups:" : "กลุ่มที่ยกเว้น:",
+    "Ignore members of these groups from retention" : "ไม่นำการเก็บรักษามาใช้กับสมาชิกของกลุ่มเหล่านี้"
 },
 "nplurals=1; plural=0;");
